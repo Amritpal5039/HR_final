@@ -1,4 +1,5 @@
 import { CheckCircle, Users } from 'lucide-react';
+import Image from 'next/image';
 
 export default function OfficeSection() {
   return (
@@ -8,22 +9,22 @@ export default function OfficeSection() {
           {/* Photos */}
           <div className="relative h-[520px]">
             {/* Main office photo */}
-            <div className="absolute top-0 left-0 w-3/4 h-[360px] rounded-2xl overflow-hidden bg-gradient-to-br from-brand-700 to-brand-900 shadow-2xl shadow-brand-900/30">
+            <div className="absolute top-0 left-0 w-3/4 h-[360px] rounded-2xl overflow-hidden shadow-2xl shadow-brand-900/30">
               <div className="w-full h-full flex flex-col items-center justify-center text-white/40 gap-3">
                 <span className="text-6xl">🏢</span>
                 <span className="text-sm font-medium">Office Photo</span>
                 <span className="text-xs opacity-60">Replace with actual office photo in /public/images/office.jpg</span>
               </div>
-              {/* Would be: <Image src="/images/office.jpg" fill className="object-cover" alt="The Placement Hub Office" /> */}
+              <Image src="/images/logo.jpeg" fill className="object-contain" alt="The Placement Hub Office" />
             </div>
 
             {/* Owner photo */}
-            <div className="absolute bottom-0 right-0 w-[52%] h-[240px] rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-gradient-to-br from-accent/80 to-amber-600">
+            <div className="absolute bottom-0 right-0 w-[52%] h-[240px] rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-white">
               <div className="w-full h-full flex flex-col items-center justify-center text-white/60 gap-2">
                 <span className="text-5xl">👤</span>
-                <span className="text-xs font-medium text-center px-2">Owner / Director Photo<br/>/public/images/owner.jpg</span>
+                <span className="text-xs font-medium text-center px-2">Owner / Director Photo<br />/public/images/owner.jpg</span>
               </div>
-              {/* <Image src="/images/owner.jpg" fill className="object-cover" alt="Owner" /> */}
+              <Image src="/images/owner.jpg" fill className="object-contain" alt="Owner" />
             </div>
 
             {/* Floating status badge */}
@@ -34,7 +35,7 @@ export default function OfficeSection() {
 
             {/* Experience badge */}
             <div className="absolute bottom-28 left-0 -translate-x-3 bg-brand-600 rounded-2xl px-4 py-3 shadow-xl text-white">
-              <div className="font-syne font-extrabold text-2xl leading-none">12+</div>
+              <div className="font-syne font-extrabold text-2xl leading-none">5+</div>
               <div className="text-brand-200 text-xs mt-0.5">Years Experience</div>
             </div>
           </div>
@@ -48,13 +49,10 @@ export default function OfficeSection() {
 
             {/* Owner card */}
             <div className="flex items-center gap-4 bg-white rounded-2xl p-4 border border-slate-100 shadow-sm mb-6">
-              <div className="w-14 h-14 rounded-xl bg-brand-50 flex items-center justify-center text-2xl flex-shrink-0">
-                👤
-              </div>
               <div>
-                <div className="font-bold text-brand-deep">[Owner Name]</div>
+                <div className="font-bold text-brand-deep">Amritpal singh</div>
                 <div className="text-sm text-slate-500">Founder & Managing Director</div>
-                <div className="text-xs text-brand-600 font-semibold mt-0.5">The Placement Hub, Lahore</div>
+                <div className="text-xs text-brand-600 font-semibold mt-0.5">The Placement Hub, Amritsar</div>
               </div>
             </div>
 
@@ -71,7 +69,7 @@ export default function OfficeSection() {
 
             {/* Services quick list */}
             <div className="grid grid-cols-2 gap-2 mb-6">
-              {['Job Placements','Interview Preparation','Skill Training','Payroll Management','Statutory Compliances','Free Consultation'].map(s => (
+              {['Job Placements', 'Interview Preparation', 'Skill Training', 'Payroll Management', 'Statutory Compliances', 'Free Consultation'].map(s => (
                 <div key={s} className="flex items-center gap-2 text-sm text-slate-700">
                   <CheckCircle className="w-4 h-4 text-brand-500 flex-shrink-0" />
                   <span>{s}</span>
@@ -81,7 +79,7 @@ export default function OfficeSection() {
 
             {/* Certifications */}
             <div className="flex flex-wrap gap-2">
-              {['✓ SECP Registered','✓ ISO Certified','✓ Member FPCCI','✓ 12+ Years Active'].map(c => (
+              {['✓ Registered', '✓ Certified', '✓ HR at Amandeep medicity', '✓ 12+ Years of exprinece'].map(c => (
                 <span key={c} className="text-xs font-bold bg-brand-50 text-brand-700 px-3 py-1.5 rounded-lg border border-brand-100">{c}</span>
               ))}
             </div>

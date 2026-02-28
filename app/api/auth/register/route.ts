@@ -21,8 +21,8 @@ export async function POST(req: NextRequest) {
     const exists = await User.findOne({ email: data.email.toLowerCase() });
     if (exists) return conflict('An account with this email already exists');
 
-    // Hash password
-    const passwordHash = await bcrypt.hash(data.password, 12);
+    // Hash password (reduced rounds for better performance)
+    const passwordHash = await bcrypt.hash(data.password, 10);
     const verificationToken = generateToken(48);
 
     const user = await User.create({

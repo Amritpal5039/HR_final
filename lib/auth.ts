@@ -39,10 +39,10 @@ export function getTokenFromRequest(req: NextRequest): string | null {
 
 // Middleware wrapper for protected API routes
 export function withAuth(
-  handler: (req: NextRequest, payload: JWTPayload) => Promise<NextResponse>,
+  handler: (req: NextRequest, payload: JWTPayload, context?: any) => Promise<NextResponse>,
   requiredUserType?: 'user' | 'admin'
 ) {
-  return async (req: NextRequest): Promise<NextResponse> => {
+  return async (req: NextRequest, context?: any): Promise<NextResponse> => {
     const token = getTokenFromRequest(req);
     if (!token) {
       return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
@@ -52,7 +52,7 @@ export function withAuth(
       if (requiredUserType && payload.userType !== requiredUserType) {
         return NextResponse.json({ error: 'Access forbidden' }, { status: 403 });
       }
-      return handler(req, payload);
+      return handler(req, payload, context);
     } catch {
       return NextResponse.json({ error: 'Invalid or expired token' }, { status: 401 });
     }
@@ -61,13 +61,13 @@ export function withAuth(
 
 // Permission check helper
 export function checkPermission(
-  handler: (req: NextRequest, payload: JWTPayload) => Promise<NextResponse>,
+  handler: (req: NextRequest, payload: JWTPayload, context?: any) => Promise<NextResponse>,
   permission: string
 ) {
-  return withAuth(async (req, payload) => {
+  return withAuth(async (req, payload, context) => {
     if (payload.userType !== 'admin') {
       return NextResponse.json({ error: 'Admin access required' }, { status: 403 });
     }
-    return handler(req, payload);
+    return handler(req, payload, context);
   }, 'admin');
 }

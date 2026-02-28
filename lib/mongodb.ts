@@ -28,6 +28,7 @@ export async function connectDB() {
     cached.promise = mongoose.connect(MONGODB_URI, {
       bufferCommands: false,
       maxPoolSize: 10,
+      autoIndex: false, // Explicitly disabled to prevent slow Next.js dev server hot-reloads
     });
   }
 

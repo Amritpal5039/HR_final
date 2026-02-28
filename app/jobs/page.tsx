@@ -18,19 +18,19 @@ interface PaginationData {
   total: number; page: number; limit: number; totalPages: number;
 }
 
-export default function JobsPage() {
+function JobsContent() {
   const searchParams = useSearchParams();
-  const router       = useRouter();
+  const router = useRouter();
 
-  const [jobs,    setJobs   ] = useState<any[]>([]);
+  const [jobs, setJobs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [paging,  setPaging ] = useState<PaginationData>({ total: 0, page: 1, limit: 12, totalPages: 0 });
+  const [paging, setPaging] = useState<PaginationData>({ total: 0, page: 1, limit: 12, totalPages: 0 });
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
   const [showFilters, setShowFilters] = useState(false);
-  const [sortBy,  setSortBy ] = useState('createdAt');
+  const [sortBy, setSortBy] = useState('createdAt');
   const [keyword, setKeyword] = useState(searchParams.get('keyword') || '');
-  const [city,    setCity   ] = useState(searchParams.get('city')    || '');
-  const [page,    setPage   ] = useState(1);
+  const [city, setCity] = useState(searchParams.get('city') || '');
+  const [page, setPage] = useState(1);
 
   const activeFilterCount = Object.entries(filters).filter(([k, v]) => k !== 'isFeatured' && v !== '' && v !== false).length;
 
@@ -38,15 +38,15 @@ export default function JobsPage() {
     setLoading(true);
     try {
       const params: Record<string, string> = { page: String(page), limit: '12', sortBy };
-      if (keyword)                params.keyword        = keyword;
-      if (city)                   params.city           = city;
-      if (filters.industry)       params.industry       = filters.industry;
-      if (filters.jobType)        params.jobType        = filters.jobType;
-      if (filters.workMode)       params.workMode       = filters.workMode;
-      if (filters.experienceMin)  params.experienceMin  = filters.experienceMin;
+      if (keyword) params.keyword = keyword;
+      if (city) params.city = city;
+      if (filters.industry) params.industry = filters.industry;
+      if (filters.jobType) params.jobType = filters.jobType;
+      if (filters.workMode) params.workMode = filters.workMode;
+      if (filters.experienceMin) params.experienceMin = filters.experienceMin;
       if (filters.educationLevel) params.educationLevel = filters.educationLevel;
-      if (filters.salaryMin)      params.salaryMin      = filters.salaryMin;
-      if (filters.salaryMax)      params.salaryMax      = filters.salaryMax;
+      if (filters.salaryMin) params.salaryMin = filters.salaryMin;
+      if (filters.salaryMax) params.salaryMax = filters.salaryMax;
 
       const res = await axios.get('/api/jobs/search', { params });
       const { data, pagination } = res.data.data;
@@ -164,9 +164,8 @@ export default function JobsPage() {
                         const p = i + 1;
                         return (
                           <button key={p} onClick={() => setPage(p)}
-                            className={`w-9 h-9 rounded-lg text-sm font-semibold transition-colors ${
-                              p === page ? 'bg-brand-600 text-white' : 'border border-slate-200 hover:bg-slate-100 text-slate-600'
-                            }`}>{p}</button>
+                            className={`w-9 h-9 rounded-lg text-sm font-semibold transition-colors ${p === page ? 'bg-brand-600 text-white' : 'border border-slate-200 hover:bg-slate-100 text-slate-600'
+                              }`}>{p}</button>
                         );
                       })}
                       {paging.totalPages > 7 && <span className="text-slate-400">...</span>}
@@ -184,5 +183,15 @@ export default function JobsPage() {
       </main>
       <Footer />
     </>
+  );
+}
+
+import { Suspense } from 'react';
+
+export default function JobsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-brand-600" /></div>}>
+      <JobsContent />
+    </Suspense>
   );
 }

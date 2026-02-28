@@ -84,7 +84,7 @@ async function seed() {
   const superadminRoleId = roles.insertedIds[0]!; // should always exist
 
   // ── Superadmin ──
-  const adminPass = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'Admin@123456', 12);
+  const adminPass = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'Admin@123456', 10);
   await db.collection('adminusers').insertOne({
     email: (process.env.ADMIN_EMAIL || 'admin@theplacementhub.pk').toLowerCase(),
     passwordHash: adminPass,
