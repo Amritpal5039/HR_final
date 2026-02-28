@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env
+*.env.local
+public/uploads/resumes/
+public/uploads/photos/
+*.log
+.DS_Store

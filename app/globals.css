@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --blue-deep:   #0a1628;
+    --blue-dark:   #0d2149;
+    --blue-mid:    #1a3a7c;
+    --blue:        #2563eb;
+    --blue-bright: #3b82f6;
+    --blue-light:  #eff6ff;
+    --blue-pale:   #dbeafe;
+    --accent:      #f59e0b;
+    --white:       #ffffff;
+    --off-white:   #f8faff;
+  }
+  html { scroll-behavior: smooth; }
+  body { @apply font-manrope text-slate-800 antialiased; }
+  h1,h2,h3,h4 { @apply font-syne; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-700 text-white font-bold py-2.5 px-5 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md active:scale-95 inline-flex items-center justify-center gap-2;
+  }
+  .btn-secondary {
+    @apply border-2 border-brand-600 text-brand-600 hover:bg-brand-600 hover:text-white font-bold py-2.5 px-5 rounded-lg transition-all duration-200 inline-flex items-center justify-center gap-2;
+  }
+  .btn-ghost {
+    @apply text-slate-600 hover:text-brand-600 hover:bg-brand-50 font-semibold py-2 px-4 rounded-lg transition-all duration-200;
+  }
+  .btn-accent {
+    @apply bg-accent text-brand-deep hover:bg-amber-400 font-bold py-2.5 px-5 rounded-lg transition-all duration-200 inline-flex items-center justify-center gap-2;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 border-2 border-slate-200 rounded-xl font-manrope text-sm outline-none transition-all duration-200 bg-slate-50 focus:border-brand-500 focus:bg-white focus:shadow-sm;
+  }
+  .input-error { @apply border-red-400 bg-red-50; }
+  .label { @apply block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wide; }
+  .card { @apply bg-white rounded-2xl border border-slate-100 shadow-sm; }
+  .section-tag { @apply text-xs font-bold uppercase tracking-widest text-brand-600 mb-1; }
+  .section-heading { @apply font-syne text-3xl md:text-4xl font-extrabold text-brand-deep leading-tight; }
+  .page-container { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+  .nav-link { @apply text-slate-500 hover:text-brand-600 font-semibold text-sm transition-colors; }
+  .nav-link.active { @apply text-brand-600; }
+  .status-badge { @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold; }
+  .form-section-title { @apply font-syne text-lg font-bold text-brand-deep mb-4 pb-2 border-b border-slate-100; }
+  .sidebar-link { @apply flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-brand-50 hover:text-brand-600 transition-all; }
+  .sidebar-link.active { @apply bg-brand-600 text-white shadow-sm; }
+  .sidebar-link.active:hover { @apply bg-brand-700; }
+}
+
+@layer utilities {
+  .font-syne    { font-family: 'Syne', sans-serif; }
+  .font-manrope { font-family: 'Manrope', sans-serif; }
+  .text-gradient {
+    background: linear-gradient(90deg, #60a5fa, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-gradient { background: linear-gradient(135deg, #0a1628 0%, #1a3a7c 60%, #1e4db7 100%); }
+  .glass { @apply bg-white/10 backdrop-blur-sm border border-white/20; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+}
+
+/* Animations */
+@keyframes fadeInUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeInDown { from { opacity:0; transform:translateY(-16px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slideInRight { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }
+@keyframes pulse-slow { 0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); } 50% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } }
+@keyframes reviewScroll { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
+
+.animate-fade-up    { animation: fadeInUp    0.6s ease both; }
+.animate-fade-down  { animation: fadeInDown  0.5s ease both; }
+.animate-slide-right { animation: slideInRight 0.5s ease both; }
+.animate-pulse-slow  { animation: pulse-slow  2s infinite; }
+.animate-review-scroll { animation: reviewScroll 35s linear infinite; }
+.animate-review-scroll:hover { animation-play-state: paused; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
